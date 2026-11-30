@@ -1592,34 +1592,18 @@ class EnergyDifferenceSkill(PlannerSkill):
         low = user_text.lower()
         return any(kw in low for kw in self._KEYWORDS)
     def render(self, user_text: str, state: Dict[str, Any]) -> str:
-        return """SKILL: Energy differences (calc_expr node schema)
+        return """SKILL: Energy differences (calc_expr example)
 ────────────────────────────────────────────────────────────
 
-calc_expr node — EXACT schema. The executor reads ONLY these fields:
+Minimal calc_expr node for a difference of two energies
+(e.g. a singlet-triplet gap):
 
   {"id": "calc_gap", "kind": "calc_expr",
    "needs": ["opt_s", "opt_t"],
    "needs_artifacts": ["E_S_eh", "E_T_eh"],
    "expr": "(E_S_eh - E_T_eh) * 627.509474",
    "product": {"gap_kcal": "value"}}
-
-Rules
-- The field is "expr". NOT "expression", "formula", "vars" or "variables".
-- Variables in expr are the artifact keys listed in needs_artifacts.
-  A dot in a key becomes an underscore: "sp_a.energy_eh" -> sp_a_energy_eh.
-- Do NOT write $(artifacts.X) or $(settings.X) inside expr; it is not
-  expanded there. Put fixed numbers in "constants": {"k": 627.509474}.
-- Allowed syntax: numbers, names, + - * / ** %, parentheses,
-  log, exp, sqrt, abs. Nothing else.
-- The result is stored ONLY through product {"KEY": "value"}. List KEY in
-  artifacts_to_save and final_report.fields.
-- Each key in needs_artifacts must come from a tool node with an explicit
-  product mapping, and that node id must be in this node's needs.
-- Never compute the difference in an llm node or leave it to the reporter.
-
-Conversions: 1 Eh = 627.509474 kcal/mol = 2625.499639 kJ/mol = 27.211386 eV
 """.strip()
-
 # ---------------------------------------------------------------------------
 # Registry and dispatcher
 # ---------------------------------------------------------------------------
